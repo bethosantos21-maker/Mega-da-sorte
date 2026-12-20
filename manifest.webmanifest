@@ -1,0 +1,17 @@
+{
+  "name": "Mega da Virada – Gerador da Sorte",
+  "short_name": "Mega da Sorte",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f5ef",
+  "theme_color": "#103d2b",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

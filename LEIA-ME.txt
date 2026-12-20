@@ -1,0 +1,25 @@
+MEGA DA VIRADA – GERADOR DA SORTE
+=================================
+
+Esta é uma aplicação web progressiva (PWA), que pode ser instalada no Android
+a partir de um endereço HTTPS compatível, usando a opção "Adicionar à tela inicial"
+ou "Instalar app" do navegador.
+
+Como publicar:
+1. Hospede todos os arquivos desta pasta em um serviço de hospedagem HTTPS.
+2. Abra o endereço publicado no Chrome do Android.
+3. Use o menu do navegador > Instalar app / Adicionar à tela inicial.
+
+Funcionalidades:
+- Gera combinações aleatórias de 6 números entre 01 e 60.
+- Permite fixar até 6 números favoritos.
+- Guarda os jogos no armazenamento local do navegador.
+- Confere os jogos salvos contra seis números digitados manualmente.
+- Compartilha combinações usando os recursos do aparelho.
+
+Limitações:
+- O histórico fica no armazenamento local daquele navegador/aparelho.
+- Não consulta automaticamente os resultados oficiais da Caixa.
+- Não prevê sorteios nem aumenta a probabilidade matemática de ganhar.
+- Este pacote é uma PWA, não um APK nativo assinado. Para publicar na Play Store
+  ou gerar APK nativo, será necessário empacotar e compilar separadamente.
