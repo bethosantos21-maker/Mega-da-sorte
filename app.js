@@ -1,1 +1,30 @@
-const $=s=>document.querySelector(s),K='prob-lab-history';let h=JSON.parse(localStorage.getItem(K)||'[]');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active');render()});function save(x){h.unshift(x);h=h.slice(0,40);localStorage.setItem(K,JSON.stringify(h));render()}function box(title,c,n){return `<div class="result"><div class="big">${title}</div><p>${n} lançamentos</p>${c.map((v,i)=>{let p=v/n*100;return `<b>${i+1}: ${v} (${p.toFixed(1)}%)</b><div class="bar"><span style="width:${p}%"></span></div>`}).join('')}<small>Em muitas tentativas, as frequências tendem a se aproximar das probabilidades teóricas, mas uma amostra pequena pode variar.</small></div>`}$('#runmoeda').onclick=()=>{let n=+$('#nmoeda').value,c=[0,0];for(let i=0;i<n;i++)c[Math.random()<.5?0:1]++;$('#rmoeda').innerHTML=box('Cara e coroa',c,n);save({name:'Moeda',n,c})};$('#rundado').onclick=()=>{let n=+$('#ndado').value,c=Array(6).fill(0);for(let i=0;i<n;i++)c[Math.floor(Math.random()*6)]++;$('#rdado').innerHTML=box('Faces do dado',c,n);save({name:'Dado',n,c})};function render(){let e=$('#hist');e.innerHTML=h.length?h.map(x=>`<div class="result"><b>${x.name}</b> — ${x.n} lançamentos<p>${x.c.map((v,i)=>(i+1)+': '+v).join(' · ')}</p></div>`).join(''):'Nenhum experimento realizado.'}$('#clear').onclick=()=>{if(confirm('Apagar histórico?')){h=[];localStorage.removeItem(K);render()}};render();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const amount = document.getElementById('amount');
+const run = document.getElementById('run');
+const stats = document.getElementById('stats');
+const chart = document.getElementById('chart');
+const total = document.getElementById('total');
+
+function simulate(n) {
+  const counts = Array(61).fill(0);
+  for (let i = 0; i < n; i++) counts[1 + Math.floor(Math.random() * 60)]++;
+  const max = Math.max(...counts.slice(1));
+  const used = counts.slice(1).filter(x => x > 0).length;
+  const mean = n / 60;
+  const variance = counts.slice(1).reduce((s, x) => s + (x - mean) ** 2, 0) / 60;
+  const sd = Math.sqrt(variance);
+
+  total.textContent = n.toLocaleString('pt-BR') + ' observações';
+  stats.innerHTML = `
+    <div class="stat"><b>${used}</b><span>valores que apareceram</span></div>
+    <div class="stat"><b>${max}</b><span>maior frequência</span></div>
+    <div class="stat"><b>${sd.toFixed(2).replace('.', ',')}</b><span>desvio-padrão das frequências</span></div>`;
+  chart.innerHTML = '';
+  counts.slice(1).forEach((count, i) => {
+    const height = max ? Math.max(2, count / max * 100) : 0;
+    const item = document.createElement('div');
+    item.className = 'bar-item';
+    item.innerHTML = `<div class="bar-track"><div class="bar" style="height:${height}%"></div></div><strong>${String(i + 1).padStart(2, '0')}</strong>${count}`;
+    chart.appendChild(item);
+  });
+}
+run.addEventListener('click', () => simulate(Number(amount.value)));

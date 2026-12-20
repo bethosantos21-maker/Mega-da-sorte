@@ -1,1 +1,10 @@
-Aplicativo educativo de experimentos de probabilidade com moeda e dado. Histórico salvo localmente. Publique em HTTPS e ative GitHub Pages em Settings > Pages > Deploy from a branch > principal > /(root). Depois abra o endereço no Chrome Android e escolha Instalar app.
+LABORATÓRIO DOS 60 NÚMEROS — VERSÃO EDUCATIVA
+
+Este projeto é um simulador de observações aleatórias de 01 a 60 para explorar frequências e variação estatística. Não gera apostas, não prevê resultados e não recomenda escolhas.
+
+PARA PUBLICAR NO GITHUB PAGES
+1. Extraia este arquivo ZIP no celular ou computador.
+2. Abra seu repositório no GitHub.
+3. Envie/substitua index.html, styles.css, app.js, manifest.webmanifest, sw.js e icon.svg na raiz do repositório.
+4. Preserve o README.md que já estiver no repositório.
+5. Confirme o commit das alterações e aguarde o GitHub Pages atualizar.

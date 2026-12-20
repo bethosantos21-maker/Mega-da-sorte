@@ -1,1 +1,53 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103d2b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><title>Laboratório da Sorte</title></head><body><header><b>🔬 LABORATÓRIO DA SORTE</b><h1>Simulador de<br><span>Probabilidades</span></h1><p>Aprenda matemática com experimentos aleatórios.</p></header><main><nav><button class="tab active" data-tab="moeda">Moeda</button><button class="tab" data-tab="dado">Dado</button><button class="tab" data-tab="historico">Histórico</button></nav><section id="moeda" class="panel active"><article><h2>Experimento: cara ou coroa</h2><label>Quantidade de lançamentos</label><select id="nmoeda"><option>10</option><option selected>50</option><option>100</option><option>500</option><option>1000</option></select><button class="primary" id="runmoeda">Executar experimento</button><div id="rmoeda"></div></article></section><section id="dado" class="panel"><article><h2>Experimento: lançamento de dado</h2><label>Quantidade de lançamentos</label><select id="ndado"><option>10</option><option selected>50</option><option>100</option><option>500</option><option>1000</option></select><button class="primary" id="rundado">Executar experimento</button><div id="rdado"></div></article></section><section id="historico" class="panel"><article><h2>Histórico</h2><button class="secondary" id="clear">Limpar histórico</button><div id="hist">Nenhum experimento realizado.</div></article></section><footer>Experimentos educativos. Resultados aleatórios não preveem eventos futuros.</footer></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174b35">
+  <title>Laboratório dos 60 Números</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="mark">60</div>
+      <p class="eyebrow">SIMULADOR EDUCATIVO</p>
+      <h1>Laboratório dos <span>60 Números</span></h1>
+      <p class="intro">Explore o acaso e observe como as frequências mudam em uma simulação.</p>
+    </header>
+
+    <section class="panel">
+      <label for="amount">Quantidade de observações</label>
+      <select id="amount">
+        <option value="60">60 observações</option>
+        <option value="600" selected>600 observações</option>
+        <option value="6000">6.000 observações</option>
+        <option value="60000">60.000 observações</option>
+      </select>
+      <button id="run">Executar simulação</button>
+      <p class="note">Cada observação sorteia um valor de 01 a 60, de forma independente. Isto é uma experiência matemática, não uma previsão.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Resultado da simulação</h2>
+        <span id="total" class="pill">0 observações</span>
+      </div>
+      <div id="stats" class="stats">
+        <p class="empty">Execute uma simulação para ver os resultados.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Frequência por número</h2>
+      <p class="sub">A barra representa quantas vezes cada valor apareceu nesta simulação.</p>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <footer>Laboratório educativo • Resultados aleatórios não indicam o que acontecerá em eventos futuros.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
