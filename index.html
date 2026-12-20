@@ -1,53 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#174b35">
-  <title>Laboratório dos 60 Números</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="app">
-    <header>
-      <div class="mark">60</div>
-      <p class="eyebrow">SIMULADOR EDUCATIVO</p>
-      <h1>Laboratório dos <span>60 Números</span></h1>
-      <p class="intro">Explore o acaso e observe como as frequências mudam em uma simulação.</p>
-    </header>
-
-    <section class="panel">
-      <label for="amount">Quantidade de observações</label>
-      <select id="amount">
-        <option value="60">60 observações</option>
-        <option value="600" selected>600 observações</option>
-        <option value="6000">6.000 observações</option>
-        <option value="60000">60.000 observações</option>
-      </select>
-      <button id="run">Executar simulação</button>
-      <p class="note">Cada observação sorteia um valor de 01 a 60, de forma independente. Isto é uma experiência matemática, não uma previsão.</p>
-    </section>
-
-    <section class="panel">
-      <div class="section-head">
-        <h2>Resultado da simulação</h2>
-        <span id="total" class="pill">0 observações</span>
-      </div>
-      <div id="stats" class="stats">
-        <p class="empty">Execute uma simulação para ver os resultados.</p>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2>Frequência por número</h2>
-      <p class="sub">A barra representa quantas vezes cada valor apareceu nesta simulação.</p>
-      <div id="chart" class="chart"></div>
-    </section>
-
-    <footer>Laboratório educativo • Resultados aleatórios não indicam o que acontecerá em eventos futuros.</footer>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174b35"><title>Laboratório dos 60 Números</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f0;color:#1c2a22;font-family:Arial,sans-serif}main{max-width:760px;margin:auto;padding:25px 16px 40px}header{text-align:center;padding:14px 8px 22px}.logo{display:grid;place-items:center;width:64px;height:64px;margin:auto;border-radius:18px;background:#174b35;color:#e7c66b;font-size:25px;font-weight:bold}.eyebrow{font-size:12px;letter-spacing:2px;color:#8a6a1f;font-weight:bold;margin:14px 0 6px}h1{font-size:clamp(27px,6vw,40px);color:#174b35;margin:8px 0}h1 span{color:#a77b20}.intro{color:#647168;line-height:1.5}.panel{background:white;border:1px solid #e0e7df;border-radius:17px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #183b2010}label{display:block;font-weight:bold;margin-bottom:9px}select,button{width:100%;padding:14px;border-radius:10px;font-size:16px}select{border:1px solid #ccd8ce;background:white;color:#1c2a22}button{border:0;background:#174b35;color:white;font-weight:bold;margin-top:12px}.note,.sub{font-size:13px;color:#718076;line-height:1.5}h2{font-size:19px;color:#174b35;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.stat{background:#f4f7f3;padding:12px;border-radius:11px}.stat b{display:block;font-size:21px;color:#174b35}.stat span{font-size:11px;color:#6c786f}.chart{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 7px;margin-top:16px}.item{text-align:center;font-size:11px;color:#69766d}.track{height:72px;background:#edf2ed;border-radius:6px;display:flex;align-items:end;overflow:hidden;margin-bottom:5px}.bar{width:100%;background:linear-gradient(#d7b65e,#9b7929);border-radius:6px 6px 0 0;min-height:2px}.item strong{display:block;color:#174b35;font-size:12px}footer{text-align:center;color:#89948c;font-size:12px;line-height:1.5;padding:18px 8px}@media(min-width:560px){.chart{grid-template-columns:repeat(10,1fr)}.panel{padding:24px}}
+</style></head><body><main>
+<header><div class="logo">60</div><p class="eyebrow">SIMULADOR EDUCATIVO</p><h1>Laboratório dos <span>60 Números</span></h1><p class="intro">Explore o acaso e observe como as frequências mudam em uma simulação.</p></header>
+<section class="panel"><label for="amount">Quantidade de observações</label><select id="amount"><option value="60">60 observações</option><option value="600" selected>600 observações</option><option value="6000">6.000 observações</option><option value="60000">60.000 observações</option></select><button id="run" type="button">Executar simulação</button><p class="note">Cada observação escolhe um valor de 01 a 60 de forma independente. Esta é uma experiência matemática, não uma previsão.</p></section>
+<section class="panel"><h2>Resultado da simulação</h2><div id="total" class="sub">Nenhuma simulação realizada</div><div id="stats" class="stats"><p class="sub">Toque em “Executar simulação” para ver os resultados.</p></div></section>
+<section class="panel"><h2>Frequência por número</h2><p class="sub">A barra mostra quantas vezes cada valor apareceu.</p><div id="chart" class="chart"></div></section><footer>Laboratório educativo • Resultados aleatórios não indicam acontecimentos futuros.</footer></main>
+<script>(function(){const amount=document.getElementById('amount'),run=document.getElementById('run'),stats=document.getElementById('stats'),chart=document.getElementById('chart'),total=document.getElementById('total');function simulate(){const n=Number(amount.value),counts=Array(61).fill(0);for(let i=0;i<n;i++)counts[1+Math.floor(Math.random()*60)]++;const max=Math.max.apply(null,counts.slice(1)),used=counts.slice(1).filter(v=>v>0).length,mean=n/60,variance=counts.slice(1).reduce((s,v)=>s+(v-mean)*(v-mean),0)/60,sd=Math.sqrt(variance);total.textContent=n.toLocaleString('pt-BR')+' observações realizadas';stats.innerHTML='<div class="stat"><b>'+used+'</b><span>valores que apareceram</span></div><div class="stat"><b>'+max+'</b><span>maior frequência</span></div><div class="stat"><b>'+sd.toFixed(2).replace('.',',')+'</b><span>desvio-padrão</span></div>';chart.innerHTML='';for(let i=1;i<=60;i++){const h=max?Math.max(2,counts[i]/max*100):0,el=document.createElement('div');el.className='item';el.innerHTML='<div class="track"><div class="bar" style="height:'+h+'%"></div></div><strong>'+String(i).padStart(2,'0')+'</strong>'+counts[i];chart.appendChild(el);}}run.addEventListener('click',simulate);})();</script>
+</body></html>
