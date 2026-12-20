@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103d2b">
+<meta name="description" content="Gere combinações aleatórias para a Mega da Virada, salve seus jogos e confira resultados.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>Mega da Virada – Gerador da Sorte</title>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">🍀 MEGA DA SORTE</div>
+  <h1>Mega da Virada<br><span>Gerador da Sorte</span></h1>
+  <p>Suas combinações, sua diversão.</p>
+</header>
+<main>
+  <nav class="tabs" aria-label="Navegação">
+    <button class="tab active" data-tab="gerar">Gerar jogos</button>
+    <button class="tab" data-tab="historico">Histórico</button>
+    <button class="tab" data-tab="conferir">Conferir</button>
+  </nav>
+
+  <section id="gerar" class="panel active">
+    <div class="card">
+      <h2>Gerador de números</h2>
+      <label for="quantidade">Quantos jogos deseja gerar?</label>
+      <select id="quantidade">
+        <option value="1">1 jogo</option><option value="5" selected>5 jogos</option>
+        <option value="10">10 jogos</option><option value="20">20 jogos</option>
+      </select>
+      <label for="favoritos">Números favoritos (opcional)</label>
+      <input id="favoritos" placeholder="Ex.: 07, 13, 25" inputmode="numeric">
+      <small>Informe até 6 números entre 01 e 60. Eles serão incluídos em todos os jogos.</small>
+      <button class="primary" id="gerar">✨ GERAR MEUS JOGOS</button>
+    </div>
+    <div id="jogos" class="games empty">
+      <div class="clover">🍀</div><strong>Seus números aparecerão aqui!</strong>
+      <p>Escolha a quantidade e toque em gerar.</p>
+    </div>
+    <button id="compartilhar" class="secondary hidden">Compartilhar jogos</button>
+  </section>
+
+  <section id="historico" class="panel">
+    <div class="section-heading"><h2>Histórico de jogos</h2><button id="limpar" class="text-button">Limpar</button></div>
+    <div id="lista-historico" class="games empty">Você ainda não salvou nenhum jogo.</div>
+  </section>
+
+  <section id="conferir" class="panel">
+    <div class="card">
+      <h2>Conferir resultados</h2>
+      <p>Digite os seis números do sorteio, separados por vírgula ou espaço.</p>
+      <label for="resultado">Números sorteados</label>
+      <input id="resultado" placeholder="04, 13, 22, 35, 47, 58" inputmode="numeric">
+      <button class="primary" id="conferir">CONFERIR JOGOS SALVOS</button>
+    </div>
+    <div id="conferencia"></div>
+  </section>
+  <footer>🍀 Boa sorte! <br><small>Combinações aleatórias. Não há garantia de premiação. Este app não prevê resultados nem é afiliado à Caixa.</small></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
